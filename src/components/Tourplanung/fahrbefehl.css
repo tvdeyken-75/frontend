@@ -1,0 +1,398 @@
+/* Fahrbefehl styles */
+.fahrbefehl-report {
+    width: 100%;
+    max-width: 297mm; /* A4 width in landscape */
+    margin: 0 auto;
+    padding: 10mm; /* Standard A4 margins */
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    font-family: 'Arial', sans-serif;
+    font-size: 8pt; /* Base font size for A4 print */
+}
+
+/* Report header styles */
+.fahrbefehl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4mm; /* Reduced padding for A4 */
+    border-bottom: 1px solid #4a4a4a;
+    margin-bottom: 4mm;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.fahrbefehl-logo {
+    height: 16mm; /* Adjusted for A4 */
+    width: auto;
+    margin-right: 2mm;
+}
+
+.fahrbefehl-title-container {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.fahrbefehl-title {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 2mm;
+    letter-spacing: -0.25px;
+}
+
+.fahrbefehl-tournummer {
+    font-size: 8pt;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.fahrbefehl-qrcode {
+    display: flex;
+    align-items: center;
+}
+
+.fahrbefehl-qrcode img {
+    width: 24mm;
+    height: 24mm;
+    border-radius: 2px;
+}
+
+/* Section styles */
+.fahrbefehl-section {
+    margin-bottom: 4mm;
+}
+
+.fahrbefehl-section-title {
+    font-size: 9pt;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 3mm;
+    border-bottom: 1px solid #4a4a4a;
+    padding-bottom: 1mm;
+    letter-spacing: -0.25px;
+}
+
+/* Table styles */
+.fahrbefehl-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3mm;
+    background-color: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.fahrbefehl-table th,
+.fahrbefehl-table td {
+    padding: 2mm;
+    border: 1px solid #e1e1e1;
+    text-align: left;
+    font-size: 7pt;
+}
+
+.fahrbefehl-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Stop card styles */
+.fahrbefehl-stop-card {
+    background-color: white;
+    border: 1px solid #e1e1e1;
+    border-radius: 4px;
+    padding: 2mm; /* Reduced padding */
+    margin-bottom: 2mm; /* Reduced margin */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Stop header styles */
+.stop-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2mm; /* Reduced margin */
+    padding-bottom: 1mm; /* Reduced padding */
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.stop-number {
+    font-weight: bold;
+    font-size: 9pt;
+    margin-right: 2mm;
+    color: #2c3e50;
+}
+
+.stop-type {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    padding: 1mm 3mm; /* Reduced padding */
+    border-radius: 3px;
+    font-size: 6pt;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+}
+
+.tour-start {
+    background-color: #64b5f6; /* light blue */
+    color: #fff;
+    border: 1px solid #0d47a1; /* dark blue */
+}
+
+.laden {
+    background-color: #ff9800; /* orange */
+    color: #fff;
+    border: 1px solid #e65100; /* dark orange */
+}
+
+.liefern {
+    background-color: #43a047; /* green */
+    color: #fff;
+    border: 1px solid #1b5e20; /* dark green */
+}
+
+.laden-liefern {
+    background-color: #8e24aa; /* purple */
+    color: #fff;
+    border: 1px solid #4a148c; /* dark purple */
+}
+
+.tour-end {
+    background-color: #0d47a1; /* dark blue */
+    color: #fff;
+    border: 1px solid #64b5f6; /* light blue */
+}
+
+.ankunft-label {
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #444;
+    margin-right: 2px;
+}
+
+.liefern-label-light-green {
+    background: #d0f5d0;
+    color: #217a21;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 600;
+}
+
+.waren-field {
+    font-style: italic;
+    color: #444;
+}
+
+/* Address styles */
+.stop-address {
+    margin-bottom: 2mm; /* Reduced margin */
+    font-size: 7pt;
+    line-height: 1.1; /* Reduced line height */
+}
+
+.stop-address strong {
+    display: block;
+    font-size: 8pt;
+    color: #2c3e50;
+    margin-bottom: 1mm; /* Reduced margin */
+}
+
+.address-phone {
+    margin-top: 1mm; /* Reduced margin */
+    font-size: 6pt;
+    color: #7f8c8d;
+}
+
+/* Activity details styles */
+.activity-details {
+    margin-top: 2mm; /* Reduced margin */
+}
+
+.detail-section-title {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1.5mm; /* Reduced margin */
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 0.5mm; /* Reduced padding */
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 1.5mm; /* Reduced margin */
+    font-size: 6pt;
+}
+
+.detail-label {
+    min-width: 60mm; /* Reduced width */
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.detail-value {
+    flex: 1;
+    color: #2c3e50;
+}
+
+/* Print styles */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    
+    body * {
+        visibility: hidden;
+    }
+    
+    .fahrbefehl-report, 
+    .fahrbefehl-report * {
+        visibility: visible;
+    }
+    
+    .fahrbefehl-report {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 297mm;
+        height: 210mm;
+        padding: 10mm;
+        box-shadow: none;
+        border: none;
+        overflow: hidden;
+        page-break-after: always;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        background-color: white !important;
+        color: black !important;
+        font-size: 8pt !important;
+    }
+    
+    .fahrbefehl-table th,
+    .fahrbefehl-table td,
+    .fahrbefehl-route-table th, 
+    .fahrbefehl-route-table td {
+        border: 1px solid black !important;
+        font-size: 7pt !important;
+    }
+    
+    .fahrbefehl-report .tag {
+        background-color: white !important;
+        color: black !important;
+        border: 1px solid black;
+        font-size: 6pt !important;
+    }
+    
+    .fahrbefehl-report .stop-address strong {
+        font-size: 8pt !important;
+        color: black !important;
+    }
+    
+    .fahrbefehl-report .detail-label {
+        font-size: 6pt !important;
+        color: black !important;
+    }
+    
+    .fahrbefehl-report .detail-value {
+        font-size: 6pt !important;
+        color: black !important;
+    }
+    
+    .fahrbefehl-stop-card {
+        margin-bottom: 2mm !important;
+        padding: 2mm !important;
+    }
+    
+    .stop-header {
+        margin-bottom: 2mm !important;
+        padding-bottom: 1mm !important;
+    }
+    
+    .stop-address {
+        margin-bottom: 2mm !important;
+        line-height: 1.1 !important;
+    }
+    
+    .activity-details {
+        margin-top: 2mm !important;
+    }
+    
+    .detail-section-title {
+        margin-bottom: 1.5mm !important;
+        padding-bottom: 0.5mm !important;
+    }
+    
+    .detail-row {
+        margin-bottom: 1.5mm !important;
+    }
+}
+.tourstrecke-comment-field {
+    width: 100% !important;
+    min-height: 2.5em !important;
+    max-height: 2.5em !important;
+    resize: none !important;
+    overflow: hidden !important;
+    background: #f9f9f9;
+    color: #777;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    padding: 6px 8px;
+    margin-top: 2px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    /* pointer-events: none; */
+    /* opacity: 1; */
+}
+
+.kommentar-label {
+    color: #1976d2;
+    font-weight: 500;
+    margin-left: 12px;
+}
+
+.kommentar-value {
+    color: #1976d2;
+    font-weight: 400;
+    margin-left: 4px;
+    white-space: pre-line;
+    width: 400px;
+}
+
+.subtitle-km {
+    text-align: center;
+    vertical-align: middle;
+    width: 20%;
+    max-width: 100%;
+}
+
+.subtitle-kommentar {
+    text-align: left;
+    vertical-align: top;
+    width: auto;
+    max-width: 100%;
+    padding: 8px 12px;
+    white-space: pre-line;
+    word-break: break-word;
+    background: #f6fafd;
+    border-radius: 4px;
+    font-size: 1em;
+    color: #222;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.subtitle-kommentar td {
+    vertical-align: top;
+    padding: 4px 8px;
+}

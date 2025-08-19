@@ -1,0 +1,192 @@
+.dashboard-content {
+  padding: 20px;
+}
+
+.dashboard-content h1 {
+  color: #2F4F4F;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #2F4F4F;
+  padding-bottom: 8px;
+  font-size: 1.25em;
+}
+
+.dashboard-layout {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 170px);
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  gap: 20px;
+  max-height: calc(100vh - 170px);
+}
+
+.right-column {
+  width: 50%;
+  background-color: #ffffff;
+  border: 1px solid #2F4F4F;
+  border-radius: 8px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.telematik-map {
+  background-color: #ffffff;
+  border: 1px solid #2F4F4F;
+  border-radius: 8px;
+  padding: 15px;
+  flex: 0 0 60%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.telematik-map h3 {
+  margin-bottom: 10px;
+  color: #2F4F4F;
+  flex-shrink: 0;
+}
+
+.telematik-map .header,
+.aktuelle-touren .header,
+.tourberichten .header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+  height: 40px;
+}
+
+.telematik-map .header h3,
+.aktuelle-touren .header h3,
+.tourberichten .header h3 {
+  margin: 0;
+  color: #f5f5dc;
+  flex-shrink: 0;
+}
+
+.telematik-map .header span,
+.aktuelle-touren .header span,
+.tourberichten .header span {
+  flex: 1;
+}
+
+.telematik-map .header button,
+.aktuelle-touren .header button,
+.tourberichten .header button {
+  background-color: #2F4F4F;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.telematik-map .header button:hover,
+.aktuelle-touren .header button:hover,
+.tourberichten .header button:hover {
+  background-color: #3d6363;
+}
+
+.leaflet-map {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  z-index: 1;
+  border-radius: 4px;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+.aktuelle-touren {
+  flex: 0 0 calc(37% + 2px);
+  background-color: #ffffff;
+  border: 1px solid #2F4F4F;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 40px;
+  max-height: 300px;
+}
+
+.tourberichten {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #2F4F4F;
+  border-radius: 8px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.telematik-map h3, .aktuelle-touren h3, .tourberichten h3 {
+  color: #2F4F4F;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #2F4F4F;
+  padding-bottom: 5px;
+  font-size: 0.9em;
+}
+
+.map-placeholder, .reports-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100% - 40px);
+  color: #2F4F4F;
+}
+
+.tours-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #2F4F4F;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  height: calc(100% - 80px);
+}
+
+.tours-placeholder table {
+  width: 100%;
+  height: calc(100% - 40px);
+  border-collapse: collapse;
+}
+
+.tours-placeholder thead {
+  position: sticky;
+  top: 0;
+  background-color: #f5f5dc;
+  z-index: 1;
+  height: 20px;
+  width: 100%;
+}
+
+.tours-placeholder th,
+.tours-placeholder td {
+  border: 1px solid #2F4F4F;
+  padding: 8px;
+  text-align: left;
+  height: 20px;
+}
+
+.tours-placeholder th {
+  background-color: #f5f5dc;
+  color: #2F4F4F;
+  height: 20px;
+}
+
+.tours-placeholder tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tours-placeholder tr:hover {
+  background-color: #e0e0e0;
+}

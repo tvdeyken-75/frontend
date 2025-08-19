@@ -1,0 +1,62 @@
+/* Application-wide theme variables */
+:root {
+    /* Base Colors */
+    --primary-color: rgb(48, 79, 47);      /* Dark Slate Gray - Primary color */
+    --primary-light: #557f4f;      /* Lighter Slate Gray - Lighter version of primary */
+    --secondary-color: #8FBC8F;     /* Dark Sea Green - Secondary color */
+    --background-color: #F5F5DC;    /* Beige - Main background */
+    --surface-color: #fffff0;       /* Soft Mint Cream - Card surfaces */
+    
+    /* Text Colors */
+    --text-primary: #2F4F4F;        /* Dark Slate Gray - Primary text */
+    --text-secondary: #696969;      /* Dim Gray - Secondary text */
+    --text-disabled: #A9A9A9;       /* Dark Gray - Disabled text */
+    
+    /* Action Colors */
+    --success-color: #4CAF50;       /* Green - Success states */
+    --warning-color: #FFC107;       /* Amber - Warning states */
+    --danger-color: #CD5C5C;        /* Indian Red - Danger states */
+    --danger-dark: #8B0000;         /* Dark Red - Darker danger state */
+    
+    /* Interactive States */
+    --hover-color: #3d7845;         /* Darker green for hover states */
+    --active-color: #2f4f33;        /* Dark Slate Gray for active states */
+    --disabled-color: #A9A9A9;      /* Dark Gray for disabled states */
+    
+    /* Border and Shadow */
+    --border-color: #DCDCDC;        /* Light Gray - Default border */
+    --shadow-color: rgba(47, 79, 79, 0.15); /* Shadow with transparency */
+    --overlay-color: rgba(47, 79, 79, 0.5); /* Modal overlay background */
+    
+    /* Input Elements */
+    --input-bg: #F5F5DC;            /* Beige - Input background */
+    --input-border: #DCDCDC;        /* Light Gray - Input border */
+    --input-focus: #354f2f;         /* Dark Slate Gray - Focus state */
+    
+    /* Semantic Colors */
+    --color-info: #2196F3;          /* Blue - Information */
+    --color-success: #4CAF50;       /* Green - Success */
+    --color-warning: #FFC107;       /* Amber - Warning */
+    --color-danger: #CD5C5C;        /* Indian Red - Danger */
+    
+    /* Dark Theme Support */
+    --dark-bg: #2F4F4F;             /* Dark Slate Gray - Dark theme background */
+    --dark-text: #F5F5DC;           /* Beige - Dark theme text */
+    --dark-border: #4F7F6F;         /* Lighter Slate Gray - Dark theme borders */
+    
+    /* Interactive Elements */
+    --button-primary: #8FBC8F;      /* Dark Sea Green - Primary buttons */
+    --button-secondary: #DCDCDC;    /* Light Gray - Secondary buttons */
+    --button-hover: #3D7878;        /* Darker green - Button hover */
+    --button-disabled: #A9A9A9;     /* Dark Gray - Disabled buttons */
+    
+    /* Status Indicators */
+    --status-active: #4CAF50;       /* Green - Active status */
+    --status-inactive: #A9A9A9;     /* Dark Gray - Inactive status */
+    --status-warning: #FFC107;      /* Amber - Warning status */
+    --status-error: #CD5C5C;        /* Indian Red - Error status */
+
+    /* Text Colors */
+    --text-soft-beige: #F5F5DC;     /* Beige - Soft Beige */
+    --text-beige: #F5F5DC;           /* Beige - Beige */
+}

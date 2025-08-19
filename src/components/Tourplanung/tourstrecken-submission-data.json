@@ -1,0 +1,133 @@
+[
+  {
+    "volgnummer": 1,
+    "adresse": "adr001",
+    "erwartete_ankunftzeit": "2025-03-26T08:00:00",
+    "laden_liefern": "touranfang",
+    "strecke_kilometer": 0,
+    "hinweise": "Bitte an der Haupteinfahrt melden",
+    
+    "warenladen": "Fleisch",
+    "templaden": "2-4°C",
+    "packungladen": "Paletten",
+    "gewichtladen": "2.5",
+    "mengeladen": "10",
+    
+    "laden_card": {
+      "waren": "Fleisch",
+      "temperatur_anforderungen": "2-4°C",
+      "verpackungsart": "Paletten",
+      "gewicht": "2.5",
+      "menge": "10",
+      "hinweise": "Bitte an der Haupteinfahrt melden"
+    }
+  },
+  {
+    "volgnummer": 2,
+    "adresse": "adr002",
+    "erwartete_ankunftzeit": "2025-03-26T10:30:00",
+    "laden_liefern": "laden",
+    "strecke_kilometer": 120,
+    "hinweise": "Anlieferung nur bis 12 Uhr möglich",
+    
+    "warenladen": "Obst",
+    "templaden": "5-8°C",
+    "packungladen": "Kisten",
+    "gewichtladen": "1.8",
+    "mengeladen": "15",
+    
+    "laden_card": {
+      "waren": "Obst",
+      "temperatur_anforderungen": "5-8°C",
+      "verpackungsart": "Kisten",
+      "gewicht": "1.8",
+      "menge": "15",
+      "hinweise": "Anlieferung nur bis 12 Uhr möglich"
+    }
+  },
+  {
+    "volgnummer": 3,
+    "adresse": "adr003",
+    "erwartete_ankunftzeit": "2025-03-26T13:00:00",
+    "laden_liefern": "liefern",
+    "strecke_kilometer": 80,
+    "hinweise": "Zufahrt über Hintereingang",
+    
+    "warenliefern": "Obst",
+    "templiefern": "5-8°C",
+    "packungliefern": "Kisten",
+    "gewichtliefern": "1.8",
+    "mengeliefern": "15",
+    
+    "liefern_card": {
+      "waren": "Obst",
+      "temperatur_anforderungen": "5-8°C",
+      "verpackungsart": "Kisten",
+      "gewicht": "1.8",
+      "menge": "15",
+      "hinweise": "Zufahrt über Hintereingang"
+    }
+  },
+  {
+    "volgnummer": 4,
+    "adresse": "adr004",
+    "erwartete_ankunftzeit": "2025-03-26T15:30:00",
+    "laden_liefern": "laden_und_liefern",
+    "strecke_kilometer": 150,
+    "hinweise": "Bitte vorher telefonisch ankündigen",
+    
+    "warenladen": "Leergut",
+    "templaden": "",
+    "packungladen": "Paletten",
+    "gewichtladen": "3.0",
+    "mengeladen": "8",
+    
+    "warenliefern": "Gemüse",
+    "templiefern": "4-6°C",
+    "packungliefern": "Kisten",
+    "gewichtliefern": "2.2",
+    "mengeliefern": "12",
+    
+    "laden_card": {
+      "waren": "Leergut",
+      "temperatur_anforderungen": "",
+      "verpackungsart": "Paletten",
+      "gewicht": "3.0",
+      "menge": "8",
+      "hinweise": "Bitte vorher telefonisch ankündigen"
+    },
+    
+    "liefern_card": {
+      "waren": "Gemüse",
+      "temperatur_anforderungen": "4-6°C",
+      "verpackungsart": "Kisten",
+      "gewicht": "2.2",
+      "menge": "12",
+      "hinweise": "Bitte vorher telefonisch ankündigen"
+    }
+  },
+  {
+    "volgnummer": 5,
+    "adresse": "adr005",
+    "erwartete_ankunftzeit": "2025-03-26T18:00:00",
+    "laden_liefern": "tourende",
+    "strecke_kilometer": 100,
+    "hinweise": "Parkplatz P3 benutzen",
+    "liefern": true,
+    
+    "warenliefern": "Fleisch",
+    "templiefern": "2-4°C",
+    "packungliefern": "Paletten",
+    "gewichtliefern": "2.5",
+    "mengeliefern": "10",
+    
+    "liefern_card": {
+      "waren": "Fleisch",
+      "temperatur_anforderungen": "2-4°C",
+      "verpackungsart": "Paletten",
+      "gewicht": "2.5",
+      "menge": "10",
+      "hinweise": "Parkplatz P3 benutzen"
+    }
+  }
+]

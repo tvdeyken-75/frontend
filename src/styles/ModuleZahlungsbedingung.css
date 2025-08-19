@@ -1,0 +1,86 @@
+/* Import Unified Stylesheet */
+@import './UnifiedStyles.css';
+
+/* Optional: Any specific Zahlungsbedingung-only styles can be added here */
+
+/* Styles for ModuleZahlungsbedingung component */
+.zahlungsbedingung-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.zahlungsbedingung-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.zahlungsbedingung-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.zahlungsbedingung-table th, .zahlungsbedingung-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.zahlungsbedingung-table th {
+    background-color: #f2f2f2;
+}
+
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.loading-message {
+    font-style: italic;
+    color: #555;
+}
+
+.refresh-button, .add-button, .edit-button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.refresh-button {
+    background-color: #007bff;
+    color: white;
+}
+
+.refresh-button:hover {
+    background-color: #0056b3;
+}
+
+.add-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.add-button:hover {
+    background-color: #218838;
+}
+
+.edit-button {
+    background-color: #ffc107;
+    color: black;
+    margin-top: 0;
+    padding: 6px 10px;
+    font-size: 0.9em;
+}
+
+.edit-button:hover {
+    background-color: #e0a800;
+}

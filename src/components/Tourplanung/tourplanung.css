@@ -1,0 +1,2652 @@
+/* Changes made on 2025-03-25 at 08:46:29 */
+
+/* Variables vastleggen */
+:root {
+    /* Appelblauw-zeegroen variatie*/
+    --primary-color: rgb(40, 70, 60);
+    --secondary-color: #416e5a;
+    --dark-text: rgb(13, 20, 15);
+    --light-text: rgb(200, 225, 215);
+    /* Beige variatie */
+    --primary-beige: rgb(226, 217, 162);
+    --secondary-beige: rgb(245, 245, 220);
+    --beige-darker-opaque: rgba(226, 217, 162, 0.3);
+    --dark-beige-text: rgb(95, 88, 66); 
+    --light-beige-text: rgb(194, 180, 137);
+    /* Backgrounds */
+    --eggwhite-bg: rgb(235, 232, 226);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--light-text);
+}
+
+.module-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background: var(--secondary-color);
+    font-size: 0.7rem;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 12px 12px 0 0;
+    color: var(--light-text);
+    margin: -20px -20px 0;
+}
+
+.tourheader {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.hor-empty {
+    flex: 1;
+}
+
+/* Modal overlay styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001; /* Higher than main modal to ensure visibility */
+    backdrop-filter: blur(5px);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: calc(100vw - 20px);
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content-container {
+    background-color: beige;
+    border-radius: 8px;
+    padding: 20px;
+    max-height: 90vh;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+}
+
+.panels {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-left {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid var(--light-text);
+    border-radius: 8px;
+    margin-right: 0;
+}
+.panel-right {
+    width: 50%;
+    padding: 10px;
+    border: 1px solid var(--light-text);
+    border-radius: 8px;
+    margin-left: 0;
+}
+
+/* Module Tourplanung styles */
+.module-tourplanung {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: var(--eggwhite-bg);
+    border-radius: 12px;
+    height: calc(100vh - 40px);
+}
+
+.module-tourplanung h2 {
+    margin-bottom: 20px;
+    color: var(--dark-text);
+}
+
+.module-tourplanung table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.module-tourplanung th {
+    border: 1px solid #999494;
+    padding: 8px;
+    text-align: left;
+    background-color: var(--eggwhite-bg) !important;
+    font-weight: bold;
+}
+
+.module-tourplanung td {
+    border: 1px solid #808080;
+    padding: 8px;
+    text-align: left;
+    color: var(--dark-text);
+}
+
+.module-tourplanung tr:nth-child(even) {
+    background-color: #eeeeee;
+}
+
+.module-tourplanung .error {
+    color: red;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+}
+
+.table-function-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    height: 3rem;
+    line-height: 3rem;
+}
+
+.search-container {
+    flex: 1;
+    margin-right: 10px;
+    margin-top: 20px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--beige-darker-opaque);
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
+    box-sizing: border-box;
+    height: 2.5rem;
+    line-height: 2.5rem;
+}
+
+.hor-empty {
+    flex: 1;
+}
+
+.pagination-container {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    line-height: 100%;
+    align-items: center;
+}
+
+.pagination-container label {
+    width: 5rem;
+    color: var(--dark-text);
+    font-size: 12px;
+    margin-right: 10px;
+    margin-left: 20px;
+}
+
+.pagination-container select {
+    background-color: var(--beige-darker-opaque);
+    border: 1px solid var(--secondary-color);
+    margin-right: 20px;
+    text-align: center;
+    width: 4rem;
+}
+.add-tour-button {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    border: none;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 0.9rem; /* Use rem instead of px */
+    margin: 20px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+
+}
+
+.add-tour-button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Tour table styles */
+.tour-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tour-table th {
+    border: 1px solid #999494;
+    padding: 8px;
+    text-align: left;
+    background-color: var(--secondary-color) !important;
+    color: var(--light-text) !important;
+    font-weight: bold;
+}
+
+.tour-table td {
+    border: 1px solid #808080;
+    padding: 8px;
+    text-align: left;
+    color: var(--dark-text);
+}
+
+.tour-table tr:nth-child(even) {
+    background-color: #eeeeee;
+}
+
+
+/* Pagination controls styles */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.pagination-button {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+.pagination-button:hover {
+    background-color: var(--primary-color);
+}
+
+.pagination-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    color: #666;
+}
+
+.pagination-info {
+    margin: 0 15px;
+    color: var(--dark-text);
+    font-size: 0.9rem; /* Use rem instead of px */
+}
+
+/* Date filter styles */
+.date-filter-container {
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+    background-color: var(--beige-darker-opaque);
+    border-radius: 8px;
+}
+
+.filter-toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.date-range-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-range-select select {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.date-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-input-group input {
+    padding: 6px 10px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.date-input-group label {
+    white-space: nowrap;
+}
+
+.clear-date-filter {
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 5px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 0.8rem; /* Use rem instead of px */
+    margin-left: auto;
+    transition: background-color 0.3s;
+
+}
+
+/* Modal form styles */
+.modal {
+    display: flex;
+    position: relative;
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    width: 100%;
+    max-width: 1200px;
+    z-index: 10000; /* Even higher z-index for the content */
+}
+
+.modal-form {
+    flex: 1;    
+}
+
+/* Alle inputs, selects en textarea binnen .modal-form moeten een kleinere font hebben */
+.modal-form input,
+.modal-form select,
+.modal-form textarea {
+    font-size: 0.9rem; /* Use rem instead of px */
+}
+
+.modal h2 {
+    color: var(--dark-text);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--secondary-color);
+    font-size: 1.5rem; /* Use rem instead of px */
+}
+
+.modal h3 {
+    color: var(--secondary-color);
+    margin: 10px 0 8px;
+    font-size: 1.1rem; /* Use rem instead of px */
+}
+
+.form-group {
+    margin-bottom: 15px;
+    background-color: var(--beige-darker-opaque);
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem; /* Use rem instead of px */
+}
+
+.inline-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.inline-fields > div {
+    flex: 1;
+    min-width: 200px;
+}
+
+.modal label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--dark-text);
+    font-weight: bold;
+    font-size: 0.85rem; /* Use rem instead of px */
+}
+
+.modal-form-label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--dark-text);
+    font-weight: bold;
+    font-size: 0.75rem; /* Use rem instead of px */
+}
+
+.modal input[type="text"],
+.modal input[type="number"],
+.modal input[type="date"],
+.modal select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 0.75rem; /* Use rem instead of px */
+    height: 32px;
+    appearance: auto; /* Fix for select dropdown arrow */
+    -webkit-appearance: auto; /* For Safari */
+    -moz-appearance: auto; /* For Firefox */
+    background-image: none; /* Remove any custom background images */
+}
+
+.modal input[type="text"]:focus,
+.modal input[type="number"]:focus,
+.modal input[type="date"]:focus,
+.modal select:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(65, 110, 90, 0.2);
+}
+
+input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    line-height: 24px;
+    margin-right: 8px;
+    vertical-align: middle;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--beige-darker-opaque);
+    border: 2px solid var(--secondary-color);
+    border-radius: 3px;
+    position: relative;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.75rem; /* Use rem instead of px */
+    font-weight: bold;
+}
+
+input[type="checkbox"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(65, 110, 90, 0.3);
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.checkbox-container label {
+    display: inline;
+    margin-bottom: 0;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: row;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.modal-buttons button.cancel {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.modal-buttons button.cancel:hover {
+    background-color: #e0e0e0;
+}
+
+.modal-buttons button.submit {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+}
+
+.modal-buttons button.submit:hover {
+    background-color: var(--secondary-color);
+}
+
+.modal-buttons button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    color: #666666;
+}
+
+.tourstrecken-section {
+    margin-top: 15px;
+}
+
+.add-tourstrecke-button {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.add-tourstrecke-button:hover {
+    background-color: var(--primary-color);
+}
+
+.tourstrecke-item {
+    border: 1px solid #ddd;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.tourstrecke-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background-color: #f2f2f2;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.tourstrecke-header h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--dark-text);
+}
+
+.tourstrecke-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remove-tourstrecke-button {
+    background-color: transparent;
+    color: #666;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.remove-tourstrecke-button:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.expand-icon {
+    font-size: 16px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tourstrecke-details {
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+}
+
+.tourstrecke-details > div {
+    margin-bottom: 6px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.form-actions button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.form-actions button[type="button"] {
+    background-color: #f44336;
+    color: white;
+}
+
+.form-actions button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.form-actions button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: red;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+}
+
+.accordion {
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+}
+
+.accordion-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.accordion-header span {
+    font-size: 18px;
+}
+
+.accordion-content {
+    padding: 10px;
+    background-color: white;
+}
+
+.accordion-content > div {
+    margin-bottom: 10px;
+}
+
+.accordion-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #555;
+}
+
+.accordion-content input,
+.accordion-content select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.accordion-content select[multiple] {
+    height: 100px;
+}
+
+.inline-fields {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.inline-fields > div {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Modal header styling */
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.modal-header h3 span.tournummer {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* Action buttons */
+.action-button {
+    background-color: transparent;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 2px;
+    transition: all 0.2s;
+}
+
+.action-button.edit {
+    color: var(--secondary-color);
+    font-size: 18px;
+}
+
+.action-button.edit:hover {
+    background-color: transparent;
+}
+
+.action-button.report {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.action-button.report:hover {
+    background-color: transparent;
+}
+
+.action-button.rechnung {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.action-button.rechnung:hover {
+    background-color: transparent;
+}
+
+.action-button.delete {
+    color: #ff6b6b;
+    font-size: 18px;
+}
+
+.action-button.delete:hover {
+    background-color: transparent;
+}
+
+/* Rapport knop stijl */
+.action-button.report {
+    font-size: 16px;
+    margin-right: 5px;
+}
+
+.action-button.report:hover {
+    background-color: transparent;
+}
+
+/* Rapport modal stijlen */
+.report-modal {
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+}
+
+.modal-report {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.report-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+.report-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    margin-top: 15px;
+    text-align: right;
+}
+
+.print-button, .export-pdf-button, .send-button {
+    padding: 8px 15px;
+    margin-left: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.print-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.export-pdf-button {
+    background-color: #2196F3;
+    color: white;
+}
+
+.send-button {
+    background-color: #FF9800;
+    color: white;
+}
+
+.print-button:hover, .export-pdf-button:hover, .send-button:hover {
+    opacity: 0.9;
+}
+
+.print-button:active, .export-pdf-button:active, .send-button:active {
+    opacity: 0.8;
+}
+
+.report-content {
+    border: 1px solid #ddd;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.report-header h2 {
+    color: var(--dark-text);
+    margin-bottom: 10px;
+}
+
+.report-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.report-section {
+    margin-bottom: 20px;
+}
+
+.report-section h3 {
+    color: var(--dark-text);
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.report-grid-item {
+    padding: 5px;
+}
+
+.tourstrecken-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tourstrecke-item {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.tourstrecke-header {
+    background-color: var(--secondary-beige);
+    padding: 8px 12px;
+}
+
+.tourstrecke-header h4 {
+    color: var(--dark-text);
+    margin: 0;
+}
+
+.tourstrecke-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.tourstrecke-column {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tourstrecke-column h5 {
+    color: var(--dark-text);
+    margin: 0 0 5px 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.report-notes {
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-left: 3px solid var(--secondary-color);
+}
+
+.report-footer {
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.no-data {
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-left: 3px solid #f44336;
+    color: #666;
+}
+
+/* Print stijlen */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .report-content, .report-content * {
+        visibility: visible;
+    }
+    
+    .report-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc(100% - 40px);
+        padding: 0;
+        box-shadow: none;
+        border: none;
+    }
+    
+    .report-actions, .modal-footer {
+        display: none;
+    }
+}
+
+/* Aanpassingen voor afdrukken */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    
+    /* Verberg alles behalve het rapport */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* Toon alleen het rapport en zijn inhoud */
+    .fahrbefehl-report, 
+    .fahrbefehl-report * {
+        visibility: visible;
+    }
+    
+    /* Positioneer het rapport correct op de pagina */
+    .fahrbefehl-report {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 297mm;
+        height: 210mm;
+        padding: 10mm;
+        box-shadow: none;
+        border: none;
+        overflow: hidden;
+        page-break-after: always;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        background-color: white !important;
+        color: black !important;
+    }
+    
+    /* Zorg dat alle kleuren en achtergronden correct worden afgedrukt */
+    .fahrbefehl-table th,
+    .fahrbefehl-table td,
+    .fahrbefehl-route-table th, 
+    .fahrbefehl-route-table td {
+        border: 1px solid black !important;
+    }
+    
+    /* Verberg UI elementen die niet nodig zijn bij afdrukken */
+    .report-actions, 
+    .modal-footer,
+    .modal-header,
+    .modal-close-button,
+    button {
+        display: none !important;
+    }
+    
+    /* Zorg dat de modal backdrop niet zichtbaar is */
+    .modal-backdrop {
+        display: none !important;
+    }
+    
+    /* Zorg dat de modal zelf niet zichtbaar is, alleen de inhoud */
+    .modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        box-shadow: none;
+    }
+    
+    /* Zorg dat de modal body geen beperkingen heeft */
+    .modal-body {
+        max-height: none;
+        overflow: visible;
+        padding: 0;
+        margin: 0;
+    }
+    
+    /* Zorg dat de tabel headers en borders goed zichtbaar zijn */
+    .fahrbefehl-table th, 
+    .fahrbefehl-table td,
+    .fahrbefehl-route-table th, 
+    .fahrbefehl-route-table td {
+        border: 1px solid black !important;
+    }
+}
+
+/* Fahrbefehl rapport stijlen */
+.fahrbefehl-report {
+    font-family: Arial, sans-serif;
+    width: 297mm; /* A4 hoogte = landscape breedte */
+    height: 210mm; /* A4 breedte = landscape hoogte */
+    margin: 0 auto;
+    background-color: white;
+    color: #333;
+    padding: 0; /* Standaard marges voor afdrukken */
+    box-sizing: border-box;
+    font-size: 10pt; /* Kleinere standaard lettergrootte voor meer inhoud */
+    line-height: 1.2;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+/* Fahrbefehl header stijlen */
+.fahrbefehl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5mm;
+    border-bottom: 1px solid #ccc;
+}
+
+.fahrbefehl-logo {
+    width: 160px;
+    height: auto;
+}
+
+.fahrbefehl-title-container {
+    flex-grow: 1;
+    padding-right: 15px;
+}
+
+.fahrbefehl-title {
+    text-align: right;
+    font-size: 16pt;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.fahrbefehl-tournummer {
+    text-align: right;
+    font-size: 20pt;
+    font-weight: bold;
+}
+
+.fahrbefehl-qrcode {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fahrbefehl-section {
+    margin-bottom: 15px;
+    padding: 0 5mm;
+}
+
+.fahrbefehl-section-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 3px;
+    font-size: 11pt;
+}
+
+.fahrbefehl-table,
+.fahrbefehl-route-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 9pt;
+}
+
+/* PDF paginering stijlen */
+.pdf-page {
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.pdf-page:not(:first-child) {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.fahrbefehl-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 10pt;
+    border-top: 1px solid #ccc;
+    background-color: white;
+}
+
+@media print {
+    html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+    
+    /* Verberg alles behalve het rapport */
+    body * {
+        visibility: hidden;
+    }
+    
+    /* Toon alleen het rapport en zijn inhoud */
+    .fahrbefehl-report, 
+    .fahrbefehl-report * {
+        visibility: visible;
+    }
+    
+    /* Positioneer het rapport correct op de pagina */
+    .fahrbefehl-report {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 297mm;
+        height: 210mm;
+        padding: 0; /* Geen padding voor betere ruimtebenutting */
+        box-shadow: none;
+        border: none;
+        overflow: hidden;
+        page-break-after: always;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        background-color: white !important;
+        color: black !important;
+        font-size: 9pt !important; /* Kleinere lettergrootte voor afdrukken */
+    }
+    
+    .pdf-page {
+        page-break-after: always;
+        min-height: auto;
+        padding-bottom: 50px;
+    }
+    
+    .pdf-page:last-child {
+        page-break-after: avoid;
+    }
+    
+    .fahrbefehl-footer {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        padding: 5px 0;
+        font-size: 9pt;
+        border-top: 1px solid #ccc;
+    }
+    
+    /* Zorg dat de tabel headers en borders goed zichtbaar zijn */
+    .fahrbefehl-table th, 
+    .fahrbefehl-table td,
+    .fahrbefehl-route-table th, 
+    .fahrbefehl-route-table td {
+        border: 1px solid black !important;
+        padding: 2px 4px !important;
+        font-size: 8pt !important;
+    }
+}
+
+/* Fahrbefehl route container */
+.fahrbefehl-route-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+/* Hide tournummer in create mode */
+.hidden-field {
+    display: none;
+}
+
+.normal-text {
+    color: var(--dark-text);
+}
+
+/* Loading indicator */
+.loading-indicator {
+    margin-left: 8px;
+    font-size: 0.8em;
+    color: #666;
+    font-style: italic;
+}
+
+select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+/* Readonly fields */
+.readonly-field {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.readonly-field:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Fix for select dropdown arrow */
+select {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    -moz-appearance: auto !important;
+    background-image: none !important;
+    background-color: white;
+    padding-right: 20px !important; /* Space for the dropdown arrow */
+}
+
+/* Ensure select elements have the proper arrow in all browsers */
+@supports (-moz-appearance:none) {
+    select {
+        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M10.3 3.3L6 7.6 1.7 3.3c-.4-.4-1-.4-1.4 0s-.4 1 0 1.4l5 5c.2.2.4.3.7.3s.5-.1.7-.3l5-5c.4-.4.4-1 0-1.4s-1-.4-1.4 0z'/%3E%3C/svg%3E");
+        background-position: right 8px center;
+        background-repeat: no-repeat;
+        background-size: 10px;
+    }
+}
+
+.fahrbefehl-footer {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 10pt;
+    border-top: 1px solid #ccc;
+    background-color: white;
+    margin-top: 20px;
+}
+
+@media print {
+    .fahrbefehl-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 10pt;
+        border-top: 1px solid #ccc;
+    }
+}
+
+/* Icon button styles for adding new items */
+.icon-button.add-button {
+    background: var(--primary-color);
+    width: 16px;
+    height: 16px;
+    border: none;
+    cursor: pointer;
+    color: var(--light-text);
+    font-size: 0.6rem;
+    padding: 0;
+    margin-left: 10px;
+    border-radius: 1px;
+    box-shadow: 0 0 0 2px rgba(65, 110, 90, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.icon-button.add-button:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    margin-left: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    transition: background-color 0.2s;
+}
+
+.icon-button.add-button {
+    color: var(--secondary-color);
+}
+
+.icon-button.add-button:hover {
+    background-color: rgba(65, 110, 90, 0.2);
+}
+
+.icon-button.list-button {
+    color: var(--dark-beige-text);
+}
+
+.icon-button.list-button:hover {
+    background-color: var(--beige-darker-opaque);
+}
+
+/* Styles for the list modal */
+.list-modal {
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+}
+
+.search-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark-beige-text);
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 8px 8px 35px;
+    border: 1px solid var(--secondary-beige);
+    border-radius: 4px;
+}
+
+.table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    padding: 8px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+}
+
+.data-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--secondary-beige);
+}
+
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.clickable-row:hover {
+    background-color: var(--beige-darker-opaque);
+}
+
+.no-data {
+    text-align: center;
+    padding: 20px;
+    color: var(--dark-beige-text);
+}
+
+.fahrbefehl-report {
+    position: relative;
+    padding-bottom: 60px; /* Space for footer */
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.pdf-page {
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.pdf-page:not(:first-child) {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc;
+}
+
+.fahrbefehl-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 10pt;
+    border-top: 1px solid #ccc;
+    background-color: white;
+}
+
+@media print {
+    .fahrbefehl-report {
+        height: 100%;
+        padding-bottom: 60px;
+    }
+    
+    .pdf-page {
+        page-break-after: always;
+    }
+    
+    .pdf-page:last-child {
+        page-break-after: avoid;
+    }
+    
+    .fahrbefehl-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        text-align: center;
+        padding: 5px 0;
+        font-size: 9pt;
+        border-top: 1px solid #ccc;
+    }
+}
+
+/* Cards container for column layout */
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+}
+
+/* Tourstrecke form layout */
+.tourstrecke-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tourstrecke-cards-wrapper {
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+}
+
+/* Styles for the laden-card and liefern-card */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 0;
+    background-color: #f9f9f9;
+}
+
+.card h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.card-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.card-content div {
+    margin-bottom: 5px;
+}
+
+.card-content label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+    color: #555;
+}
+
+.small-input {
+    font-size: 0.85rem;
+    padding: 4px 6px;
+    height: 28px;
+}
+
+.info-card {
+    border-left: 3px solid #ff9800;
+    background-color: #fff8e1;
+}
+
+.laden-card {
+    border-left: 3px solid #4caf50;
+}
+
+.liefern-card {
+    border-left: 3px solid #2196f3;
+}
+
+.toggle-container {
+    margin: 10px 0;
+    padding: 8px;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+}
+
+.toggle-container label {
+    display: flex;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.toggle-container input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Fahrbefehl report card-based layout */
+.fahrbefehl-route-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.fahrbefehl-stop-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 12px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    page-break-inside: avoid;
+}
+
+/* Color coding for different stop types */
+.fahrbefehl-stop-card.touranfang-card {
+    border-left: 4px solid #2196f3;
+}
+
+.fahrbefehl-stop-card.laden-card {
+    border-left: 4px solid #4caf50;
+}
+
+.fahrbefehl-stop-card.liefern-card {
+    border-left: 4px solid #2196f3;
+}
+
+.fahrbefehl-stop-card.laden_und_liefern-card {
+    border-left: 4px solid #9c27b0;
+}
+
+.fahrbefehl-stop-card.tourende-card {
+    border-left: 4px solid #f44336;
+}
+
+.stop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.stop-number {
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #f5f5f5;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stop-type {
+    flex-grow: 1;
+    padding: 0 10px;
+}
+
+.stop-time {
+    text-align: right;
+    font-size: 14px;
+}
+
+.time-label {
+    font-size: 12px;
+    color: #666;
+}
+
+.time-value {
+    font-weight: bold;
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.tag.tour-start {
+    background-color: #2196f3;
+}
+
+.tag.laden {
+    background-color: #4caf50;
+}
+
+.tag.liefern {
+    background-color: #2196f3;
+}
+
+.tag.laden-liefern {
+    background-color: #9c27b0;
+}
+
+.tag.tour-end {
+    background-color: #f44336;
+}
+
+.stop-address {
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.stop-details, .stop-laden-details, .stop-liefern-details {
+    margin-top: 10px;
+}
+
+.detail-section-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #eee;
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.detail-label {
+    width: 100px;
+    font-weight: bold;
+    color: #555;
+}
+
+.detail-value {
+    flex: 1;
+}
+
+.stop-notes {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: #fff9c4;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.stop-laden-details {
+    margin-top: 12px;
+    padding: 8px;
+    background-color: rgba(76, 175, 80, 0.1);
+    border-radius: 3px;
+}
+
+.stop-liefern-details {
+    margin-top: 12px;
+    padding: 8px;
+    background-color: rgba(33, 150, 243, 0.1);
+    border-radius: 3px;
+}
+
+/* Print styles for the report */
+@media print {
+    .fahrbefehl-stop-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 10mm;
+    }
+    
+    .tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .stop-laden-details, .stop-liefern-details, .stop-notes {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Activity rows for Laden and Liefern */
+.activity-details {
+    margin-top: 15px;
+}
+
+.activity-row {
+    display: flex;
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.laden-activity {
+    background-color: rgba(76, 175, 80, 0.1);
+    border-left: 3px solid #4caf50;
+}
+
+.liefern-activity {
+    background-color: rgba(33, 150, 243, 0.1);
+    border-left: 3px solid #2196f3;
+}
+
+.activity-icon {
+    margin-right: 15px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+/* Make sure the activity rows print properly */
+@media print {
+    .activity-row {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        break-inside: avoid;
+    }
+}
+
+/* Update activity-content to use flexbox for inline layout */
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Make detail rows display side by side */
+.detail-row {
+    display: flex;
+    margin-bottom: 5px;
+    font-size: 13px;
+    flex: 1 1 calc(50% - 8px);
+    min-width: 200px;
+}
+
+/* For smaller screens, stack the fields vertically */
+@media (max-width: 768px) {
+    .detail-row {
+        flex: 1 1 100%;
+    }
+}
+
+/* For print, ensure good layout */
+@media print {
+    .activity-content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .detail-row {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 180px;
+    }
+}
+
+/* Update activity-content to use flexbox for inline layout */
+.activity-content {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Make detail rows display side by side */
+.detail-row {
+    display: flex;
+    margin-bottom: 5px;
+    font-size: 13px;
+    flex: 1 1 calc(50% - 8px);
+    min-width: 200px;
+}
+
+/* For smaller screens, stack the fields vertically */
+@media (max-width: 768px) {
+    .detail-row {
+        flex: 1 1 100%;
+    }
+}
+
+/* For print, ensure good layout */
+@media print {
+    .activity-content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .detail-row {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 180px;
+    }
+}
+
+/* A4 Landscape Page Setup */
+.pdf-page {
+    width: 297mm;
+    height: 210mm;
+    margin: 0 auto;
+    background: white;
+    padding: 20mm;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Pagination Controls */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    position: absolute;
+    bottom: 10mm;
+    left: 0;
+    right: 0;
+}
+
+.pagination button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin: 0 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.pagination button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 15px;
+}
+
+/* Hide pagination when printing */
+@media print {
+    .pagination {
+        display: none;
+    }
+    
+    .pdf-page {
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        page-break-after: always;
+    }
+}
+
+/* Modal header with pagination controls */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 15px;
+}
+
+.prev-page-btn, .next-page-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.prev-page-btn:hover:not(:disabled), 
+.next-page-btn:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.prev-page-btn:disabled, 
+.next-page-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.print-btn, .close-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.print-btn {
+    background-color: #2196f3;
+    color: white;
+}
+
+.close-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+/* Make the page display as A4 landscape */
+.fahrbefehl-report {
+    width: 297mm;
+    min-height: 210mm;
+    margin: 0 auto;
+    background: white;
+    padding: 20mm;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hide pagination controls when printing */
+@media print {
+    .modal-header,
+    .modal-actions,
+    .pagination-controls {
+        display: none;
+    }
+    
+    .fahrbefehl-report {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+}
+
+
+/* Empty space for spacing */
+.empty-space {
+    flex: 1;
+}
+
+/* Pagination controls in report actions */
+.report-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prev-page-btn, .next-page-btn {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.prev-page-btn:hover:not(:disabled), 
+.next-page-btn:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.prev-page-btn:disabled, 
+.next-page-btn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Hide pagination controls when printing */
+@media print {
+    .report-actions,
+    .pagination-controls {
+        display: none;
+    }
+}
+
+/* Input with button container for distance calculation */
+.input-with-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-with-button input {
+    flex: 1;
+    margin-right: 5px;
+}
+
+.icon-button.calc-button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.icon-button.calc-button:hover {
+    background-color: var(--primary-color);
+}
+
+.icon-button.calc-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    position: absolute;
+    margin-left: 5px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Temperature Modal Styles */
+.modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 20000 !important;
+    backdrop-filter: blur(2px) !important;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0 10px;
+}
+
+.close-button:hover {
+    color: #333;
+}
+
+.modal-body {
+    padding: 10px 0;
+}
+
+.temperatur-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.temperatur-item {
+    padding: 10px 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: white;
+}
+
+.temperatur-item:hover {
+    background-color: #f5f5f5;
+    border-color: #ddd;
+}
+
+.temperatur-item:active {
+    background-color: #e9ecef;
+}
+
+/* Temperature Input Container */
+.temperature-input-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.temperature-input-container input {
+    flex: 1;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 12px;
+    background-color: #f8f9fa;
+}
+
+.temperature-input-container input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.select-button {
+    background-color: #3fbb5e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.select-button:hover {
+    background-color: #1f9633;
+    transform: translateY(-1px);
+}
+
+.select-button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.select-button:active {
+    background-color: #004080;
+}
+
+/* Unieke temperatuur modal overlay */
+.temperature-modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(30, 43, 34, 0.1) !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 30000 !important;
+    backdrop-filter: blur(2px) !important;
+}
+
+/* Bredere modal voor de tourplanning formulier */
+.module-modal-content.tour-modal {
+    width: calc(100vw - 400px);
+    height: calc(100vh - 200px)
+}
+
+.status-input {
+    width: 100%;
+    margin-top: 0;
+}
+
+.select-ankunftzeit {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.adresse-plus-button {
+    background-color: var(--secondary-color);
+    color: var(--light-text);
+    border: none;
+    border-radius: 4px;
+    width: 52px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 0.8rem;
+}
+
+.modal-form-adresse-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-form-adresse-tourstrecke {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.tourstrecke-comment-field {
+    width: 100% !important;
+    min-height: 2.5em !important;
+    max-height: 2.5em !important;
+    resize: none !important;
+    overflow: hidden !important;
+    background: #f9f9f9;
+    color: #777;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    padding: 6px 8px;
+    margin-top: 2px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    /* pointer-events: none; */
+    /* opacity: 1; */
+}
+
+.kommentar-label {
+    color: #1976d2;
+    font-weight: 500;
+    margin-left: 12px;
+}
+
+.kommentar-value {
+    color: #1976d2;
+    font-weight: 400;
+    margin-left: 4px;
+    white-space: pre-line;
+    width: 400px;
+}
+
+.subtitle-km {
+    text-align: center;
+    vertical-align: middle;
+    width: 20%;
+    max-width: 100%;
+}
+
+.subtitle-kommentar {
+    text-align: left;
+    vertical-align: top;
+    width: auto;
+    max-width: 100%;
+    padding: 8px 12px;
+    white-space: pre-line;
+    word-break: break-word;
+    background: #f6fafd;
+    border-radius: 4px;
+    font-size: 1em;
+    color: #222;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.subtitle-kommentar td {
+    vertical-align: top;
+    padding: 4px 8px;
+}
+
+.transportauftrag-modal-overlay {
+    background: rgba(30, 60, 80, 0.6);
+    z-index: 11000;
+}
+
+.transportauftrag-modal-content {
+    background: var(--primary-beige);
+    border-radius: 10px;
+    padding: 32px 28px 22px 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    min-width: 340px;
+    max-width: 95vw;
+    width: 400px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.transportauftrag-form label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+    color: var(--dark-beige-text);
+    font-weight: 500;
+}
+
+.transportauftrag-form input {
+    margin-top: 4px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    border: 1px solid #bdbdbd;
+    background: #faf9f6;
+    font-size: 1rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.7rem;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 1;
+}
+.modal-close:hover {
+    color: #b30000;
+}
+
+.modal-save {
+    background: var(--secondary-color);
+    color: var(--light-text);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+}
+.modal-save:hover {
+    background: #2a4b3a;
+}
+
+/* Custom styles for TransportauftragModal */
+.transportauftrag-modal-content {
+    background: #fffbe7;
+    border-radius: 12px;
+    padding: 32px 24px 24px 24px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    font-family: Arial, sans-serif;
+    animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.transportauftrag-modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 22px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.transportauftrag-modal-content .modal-save {
+    background: var(--primary-color);
+    color: var(--light-text);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.transportauftrag-modal-content .modal-save:disabled {
+    background: #ddd;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.transportauftrag-modal-content .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+    z-index: 2;
+}
+
+.transportauftrag-modal-content .modal-close:hover {
+    color: var(--primary-color);
+}
+
+.transportauftrag-modal-content label {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--dark-text);
+    font-weight: 500;
+    display: block;
+}
+
+.transportauftrag-modal-content input,
+.transportauftrag-modal-content select,
+.transportauftrag-modal-content textarea {
+    width: 100%;
+    margin-top: 3px;
+    margin-bottom: 14px;
+    padding: 7px 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 1rem;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.transportauftrag-modal-content textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+.transportauftrag-modal-content input[type="file"] {
+    border: none;
+    padding: 0;
+    margin-bottom: 18px;
+}
+
+.transportauftrag-modal-content pre {
+    background: #f6f8fa;
+    color: #333;
+    font-size: 0.85em;
+    padding: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow-x: auto;
+}

@@ -1,0 +1,514 @@
+import { useState, useEffect, useRef } from 'react';
+import pb from '@services/pocketbase';
+import { FaSave, FaTimes } from 'react-icons/fa';
+import PropTypes from 'prop-types';
+
+const ModalFormRechnung = ({ rechnung, onClose, generateNextRechnungsnummer }) => {
+  const [formData, setFormData] = useState({
+    rechnungsnummer: '',
+    kundennummer: '',
+    rechnungsdatum: new Date().toISOString().split('T')[0],
+    versanddatum: '',
+    faelligkeitsdatum: '',
+    zahlungsfrist: '',
+    summe: 0,
+    mwst: 19.00,
+    total: 0,
+    notiz: '',
+    status: 'Offen',
+    rechnungsnummer_stornierte: '',
+    storno: false,
+    rechnungspositionen: []
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const isMounted = useRef(true);
+  const [kunden, setKunden] = useState([]);
+  const [zahlungsbedingungen, setZahlungsbedingungen] = useState([]);
+
+  useEffect(() => {
+    // Set isMounted to true when component mounts
+    isMounted.current = true;
+    console.log('ModalFormRechnung mounted');
+
+    const fetchData = async () => {
+      try {
+        // Use pb.collection directly, auto-cancellation is now disabled globally
+        const [kundenRes, zahlungsRes] = await Promise.all([
+          pb.collection('kunde').getList(1, 50),
+          pb.collection('zahlungsbedingung').getList(1, 50)
+        ]);
+        
+        if (isMounted.current) {
+          setKunden(kundenRes.items);
+          setZahlungsbedingungen(zahlungsRes.items);
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError' && isMounted.current) {
+          setError(err.message);
+        }
+      }
+    };
+
+    fetchData();
+
+    if (rechnung) {
+      setFormData({
+        ...rechnung,
+        rechnungsdatum: rechnung.rechnungsdatum.split('T')[0],
+        versanddatum: rechnung.versanddatum?.split('T')[0] || '',
+        faelligkeitsdatum: rechnung.faelligkeitsdatum?.split('T')[0] || ''
+      });
+    } else {
+      generateNextRechnungsnummer().then((nextNum) => {
+        if (isMounted.current) {
+          setFormData((prev) => ({ 
+            ...prev, 
+            rechnungsnummer: nextNum,
+            rechnungspositionen: [
+              {
+                volgnummer: 1,
+                leistung: '',
+                leistungsdatum: new Date().toISOString().split('T')[0],
+                beschreibung: '',
+                gesamtbetrag: 0,
+                info: false,
+                info_spallte: ''
+              }
+            ]
+          }));
+        }
+      });
+    }
+
+    // Cleanup function to run when component unmounts
+    return () => {
+      console.log('ModalFormRechnung unmounting');
+      isMounted.current = false;
+      pb.cancelAllRequests();
+    };
+  }, [rechnung, generateNextRechnungsnummer]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    // Validate required fields if there are any invoice positions
+    if (formData.rechnungspositionen.length > 0) {
+      const isValid = formData.rechnungspositionen.every(pos => 
+        pos.leistung && pos.leistungsdatum && pos.beschreibung && pos.gesamtbetrag > 0
+      );
+
+      if (!isValid) {
+        setError('Bitte füllen Sie alle erforderlichen Felder für die Rechnungspositionen aus.');
+        setLoading(false);
+        return;
+      }
+    }
+
+    // Validate that a customer is selected
+    if (!formData.kundennummer) {
+      setError('Bitte wählen Sie einen Kunden aus.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // Calculate total based on sum of all positions
+      const summe = formData.rechnungspositionen.reduce(
+        (total, pos) => total + parseFloat(pos.gesamtbetrag || 0), 
+        0
+      );
+      
+      const data = {
+        ...formData,
+        summe: summe,
+        mwst: parseFloat(formData.mwst),
+        total: summe * (1 + parseFloat(formData.mwst) / 100)
+      };
+
+      // Use pb.collection directly, auto-cancellation is now disabled globally
+      if (rechnung) {
+        await pb.collection('rechnung').update(rechnung.id, data);
+      } else {
+        await pb.collection('rechnung').create(data);
+      }
+
+      if (isMounted.current) {
+        onClose();
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError' && isMounted.current) {
+        setError(err.message);
+      }
+    } finally {
+      if (isMounted.current) {
+        setLoading(false);
+      }
+    }
+  };
+
+  const handleAddPosition = () => {
+    setFormData((prev) => ({
+      ...prev,
+      rechnungspositionen: [...prev.rechnungspositionen, {
+        volgnummer: prev.rechnungspositionen.length + 1,
+        leistung: '',
+        leistungsdatum: new Date().toISOString().split('T')[0],
+        beschreibung: '',
+        gesamtbetrag: 0,
+        info: false,
+        info_spallte: ''
+      }]
+    }));
+  };
+
+  const handlePositionChange = (index, field, value) => {
+    setFormData((prev) => {
+      const updatedPositions = [...prev.rechnungspositionen];
+      updatedPositions[index][field] = value;
+      
+      // Recalculate summe when gesamtbetrag changes
+      if (field === 'gesamtbetrag') {
+        const summe = updatedPositions.reduce(
+          (total, pos) => total + parseFloat(pos.gesamtbetrag || 0), 
+          0
+        );
+        return { 
+          ...prev, 
+          rechnungspositionen: updatedPositions,
+          summe: summe,
+          total: summe * (1 + parseFloat(prev.mwst) / 100)
+        };
+      }
+      
+      return { ...prev, rechnungspositionen: updatedPositions };
+    });
+  };
+
+  const handleRemovePosition = (index) => {
+    setFormData((prev) => {
+      const updatedPositions = prev.rechnungspositionen.filter((_, i) => i !== index)
+        .map((pos, i) => ({ ...pos, volgnummer: i + 1 }));
+      
+      const summe = updatedPositions.reduce(
+        (total, pos) => total + parseFloat(pos.gesamtbetrag || 0), 
+        0
+      );
+      
+      return { 
+        ...prev, 
+        rechnungspositionen: updatedPositions,
+        summe: summe,
+        total: summe * (1 + parseFloat(prev.mwst) / 100)
+      };
+    });
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    const newValue = type === 'checkbox' ? checked : value;
+    
+    setFormData(prev => {
+      const updatedData = { ...prev, [name]: newValue };
+      
+      // Recalculate total when mwst changes
+      if (name === 'mwst') {
+        updatedData.total = prev.summe * (1 + parseFloat(newValue) / 100);
+      }
+      
+      return updatedData;
+    });
+  };
+
+  return (
+    <div className="modal-overlay">
+      <div className="modal-content">
+        <div className="modal-header">
+          <h3>{rechnung ? 'Rechnung bearbeiten' : 'Neue Rechnung'}</h3>
+          <button className="modal-close" onClick={onClose}>
+            <FaTimes />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-row">
+            <div className="form-group">
+              <label>Rechnungsnummer</label>
+              <input 
+                type="text" 
+                name="rechnungsnummer"
+                value={formData.rechnungsnummer} 
+                onChange={handleInputChange}
+                disabled={true}
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>Kunde</label>
+              <select 
+                name="kundennummer"
+                value={formData.kundennummer} 
+                onChange={handleInputChange}
+                required
+              >
+                <option value="">-- Kunde auswählen --</option>
+                {kunden.map(kunde => (
+                  <option key={kunde.id} value={kunde.id}>
+                    {kunde.betriebsname}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label>Rechnungsdatum</label>
+              <input 
+                type="date" 
+                name="rechnungsdatum"
+                value={formData.rechnungsdatum} 
+                onChange={handleInputChange}
+                required
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>Versanddatum</label>
+              <input 
+                type="date" 
+                name="versanddatum"
+                value={formData.versanddatum} 
+                onChange={handleInputChange}
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>Fälligkeitsdatum</label>
+              <input 
+                type="date" 
+                name="faelligkeitsdatum"
+                value={formData.faelligkeitsdatum} 
+                onChange={handleInputChange}
+              />
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group">
+              <label>Zahlungsfrist</label>
+              <select 
+                name="zahlungsfrist"
+                value={formData.zahlungsfrist} 
+                onChange={handleInputChange}
+              >
+                <option value="">-- Zahlungsfrist auswählen --</option>
+                {zahlungsbedingungen.map(bedingung => (
+                  <option key={bedingung.id} value={bedingung.id}>
+                    {bedingung.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            <div className="form-group">
+              <label>MwSt (%)</label>
+              <input 
+                type="number" 
+                name="mwst"
+                value={formData.mwst} 
+                onChange={handleInputChange}
+                step="0.01"
+                min="0"
+                required
+              />
+            </div>
+            
+            <div className="form-group">
+              <label>Status</label>
+              <select 
+                name="status"
+                value={formData.status} 
+                onChange={handleInputChange}
+                required
+              >
+                <option value="Offen">Offen</option>
+                <option value="Versandt">Versandt</option>
+                <option value="Bezahlt">Bezahlt</option>
+                <option value="Überfällig">Überfällig</option>
+                <option value="Storniert">Storniert</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="form-row">
+            <div className="form-group full-width">
+              <label>Notiz</label>
+              <textarea 
+                name="notiz"
+                value={formData.notiz} 
+                onChange={handleInputChange}
+                rows="3"
+              />
+            </div>
+          </div>
+
+          <h4>Rechnungspositionen</h4>
+          {formData.rechnungspositionen.length === 0 && (
+            <p>Keine Rechnungspositionen vorhanden. Klicken Sie auf &quot;Position hinzufügen&quot; um eine neue Position zu erstellen.</p>
+          )}
+          
+          {formData.rechnungspositionen.map((position, index) => (
+            <div key={index} className="rechnungsposition">
+              <div className="position-header">
+                <span>Position {position.volgnummer}</span>
+                <button 
+                  type="button" 
+                  className="remove-button"
+                  onClick={() => handleRemovePosition(index)}
+                >
+                  Entfernen
+                </button>
+              </div>
+              
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Leistung</label>
+                  <input
+                    type="text"
+                    placeholder="Leistung"
+                    value={position.leistung}
+                    onChange={(e) => handlePositionChange(index, 'leistung', e.target.value)}
+                    required
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Leistungsdatum</label>
+                  <input
+                    type="date"
+                    value={position.leistungsdatum}
+                    onChange={(e) => handlePositionChange(index, 'leistungsdatum', e.target.value)}
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="form-row">
+                <div className="form-group full-width">
+                  <label>Beschreibung</label>
+                  <textarea
+                    placeholder="Beschreibung"
+                    value={position.beschreibung}
+                    onChange={(e) => handlePositionChange(index, 'beschreibung', e.target.value)}
+                    rows="2"
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="form-row">
+                <div className="form-group">
+                  <label>Gesamtbetrag (€)</label>
+                  <input
+                    type="number"
+                    placeholder="Gesamtbetrag"
+                    value={position.gesamtbetrag}
+                    onChange={(e) => handlePositionChange(index, 'gesamtbetrag', parseFloat(e.target.value) || 0)}
+                    step="0.01"
+                    min="0"
+                    required
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>Info</label>
+                  <input
+                    type="checkbox"
+                    checked={position.info}
+                    onChange={(e) => handlePositionChange(index, 'info', e.target.checked)}
+                  />
+                </div>
+                
+                {position.info && (
+                  <div className="form-group">
+                    <label>Info Spalte</label>
+                    <input
+                      type="text"
+                      placeholder="Info Spalte"
+                      value={position.info_spallte}
+                      onChange={(e) => handlePositionChange(index, 'info_spallte', e.target.value)}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+          
+          <button 
+            type="button" 
+            className="add-position-button"
+            onClick={handleAddPosition}
+          >
+            Position hinzufügen
+          </button>
+          
+          <div className="summary">
+            <div className="summary-row">
+              <span>Summe (netto):</span>
+              <span>{formData.summe.toLocaleString(`de-DE`, { style: 'currency', currency: 'EUR' })}</span>
+            </div>
+            <div className="summary-row">
+              <span>MwSt ({formData.mwst}%):</span>
+              <span>{(formData.summe * formData.mwst / 100).toLocaleString(`de-DE`, { style: 'currency', currency: 'EUR' })}</span>
+            </div>
+            <div className="summary-row total">
+              <span>Gesamtbetrag:</span>
+              <span>{formData.total.toLocaleString(`de-DE`, { style: 'currency', currency: 'EUR' })}</span>
+            </div>
+          </div>
+
+          <div className="form-actions">
+            <button type="button" onClick={onClose} className="button-secondary">
+              Abbrechen
+            </button>
+            <button type="submit" disabled={loading} className="button-primary">
+              <FaSave /> {loading ? 'Speichern...' : 'Speichern'}
+            </button>
+          </div>
+        </form>
+
+        {error && (
+          <div className="error-message">{error}</div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+ModalFormRechnung.propTypes = {
+  rechnung: PropTypes.shape({
+    id: PropTypes.string,
+    rechnungsnummer: PropTypes.string,
+    kundennummer: PropTypes.string,
+    rechnungsdatum: PropTypes.string,
+    versanddatum: PropTypes.string,
+    faelligkeitsdatum: PropTypes.string,
+    zahlungsfrist: PropTypes.string,
+    summe: PropTypes.number,
+    mwst: PropTypes.number,
+    total: PropTypes.number,
+    notiz: PropTypes.string,
+    status: PropTypes.string,
+    rechnungsnummer_stornierte: PropTypes.string,
+    storno: PropTypes.bool,
+    rechnungspositionen: PropTypes.array
+  }),
+  onClose: PropTypes.func.isRequired,
+  generateNextRechnungsnummer: PropTypes.func.isRequired
+};
+
+export default ModalFormRechnung;

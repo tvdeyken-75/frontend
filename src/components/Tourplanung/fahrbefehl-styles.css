@@ -1,0 +1,653 @@
+/* Fahrbefehl Report Styles */
+.fahrbefehl-report {
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: 10pt;
+}
+
+.fahrbefehl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.fahrbefehl-logo {
+    height: 50px;
+    width: auto;
+}
+
+.fahrbefehl-title-container {
+    text-align: center;
+    flex-grow: 1;
+}
+
+.fahrbefehl-title {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.fahrbefehl-tournummer {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #333;
+}
+
+.fahrbefehl-qrcode {
+    margin-left: 10px;
+}
+
+.fahrbefehl-section {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.fahrbefehl-section-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 11pt;
+}
+
+.fahrbefehl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+}
+
+.fahrbefehl-table td {
+    padding: 4px;
+    border: 1px solid #ddd;
+    vertical-align: top;
+}
+
+/* Timeline Container Styles */
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+/* Stop Card Styles */
+.fahrbefehl-stop-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    padding: 5px;
+    background-color: #fff;
+    page-break-inside: avoid;
+}
+
+.stop-card-grid {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 5px;
+}
+
+.stop-info-column {
+    border-right: 1px dashed #ddd;
+    padding-right: 5px;
+}
+
+.tourstrecke-data-column {
+    padding-left: 5px;
+}
+
+.tourstrecke-data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    font-size: 7pt;
+}
+
+.data-item {
+    display: flex;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+.data-label {
+    color: #666;
+    font-weight: bold;
+    margin-right: 2px;
+    flex-shrink: 0;
+}
+
+.data-value {
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.notes-section {
+    grid-column: 1 / -1;
+    margin-top: 3px;
+    border-top: 1px dotted #eee;
+    padding-top: 2px;
+}
+
+.note-item {
+    display: flex;
+    font-size: 7pt;
+    line-height: 1.2;
+    margin-bottom: 1px;
+}
+
+.note-label {
+    color: #666;
+    font-weight: bold;
+    margin-right: 2px;
+    width: 70px;
+    flex-shrink: 0;
+}
+
+.note-value {
+    flex-grow: 1;
+}
+
+.hinweise-value {
+    font-style: italic;
+    color: #555;
+}
+
+.temperature-value {
+    color: #d9534f;
+}
+
+.stop-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3px;
+}
+
+.stop-number {
+    width: 18px;
+    height: 18px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 8pt;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.stop-type {
+    flex-grow: 1;
+}
+
+.stop-time {
+    display: flex;
+    font-size: 7pt;
+    margin-left: auto;
+}
+
+.time-label {
+    color: #666;
+    margin-right: 2px;
+}
+
+.time-value {
+    font-weight: bold;
+}
+
+.stop-address {
+    font-size: 8pt;
+    margin-bottom: 3px;
+}
+
+.address-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.tag {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+}
+
+.tour-start {
+    background-color: #4CAF50;
+}
+
+.laden {
+    background-color: #2196F3;
+}
+
+.liefern {
+    background-color: #FF9800;
+}
+
+.laden-liefern {
+    background-color: #9C27B0;
+}
+
+.tour-end {
+    background-color: #F44336;
+}
+
+.stop-basic-info {
+    padding: 2px 6px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #eee;
+    font-size: 7pt;
+    line-height: 1.1;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.basic-info-item {
+    display: flex;
+    margin-right: 10px;
+    margin-bottom: 1px;
+}
+
+.basic-info-label {
+    width: 70px;
+    color: #666;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+.basic-info-value {
+    flex-grow: 1;
+}
+
+.address-contact {
+    font-size: 7pt;
+    color: #666;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.client-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 2px;
+    font-size: 7pt;
+    line-height: 1.2;
+}
+
+.kunde-kurzname, .auftraggeber {
+    background-color: #f5f5f5;
+    padding: 1px 3px;
+    border-radius: 2px;
+    color: #555;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kunde-kurzname {
+    border-left: 2px solid #2196F3;
+}
+
+.auftraggeber {
+    border-left: 2px solid #4CAF50;
+}
+
+.basic-data-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    font-size: 7pt;
+    margin-bottom: 4px;
+}
+
+.hinweise-item {
+    grid-column: 1 / -1;
+}
+
+.laden-liefern-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.section-container {
+    border: 1px solid #eee;
+    border-radius: 3px;
+    padding: 3px;
+}
+
+.section-header {
+    font-weight: bold;
+    font-size: 7pt;
+    color: #666;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 2px;
+    padding-bottom: 1px;
+}
+
+.laden-section .section-header {
+    color: #2196F3;
+}
+
+.liefern-section .section-header {
+    color: #4CAF50;
+}
+
+.section-data-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    font-size: 7pt;
+}
+
+.ankunft-label {
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #444;
+    margin-right: 2px;
+}
+
+.liefern-label-light-green {
+    background: #d0f5d0;
+    color: #217a21;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-weight: 600;
+}
+
+.waren-field {
+    font-style: italic;
+    color: #444;
+}
+
+/* Tour Route Section */
+.tour-route {
+    background-color: #fff;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    page-break-inside: avoid;
+}
+
+.tour-route h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+/* Pagination Styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    padding: 5px 0;
+}
+
+.pagination-button {
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 9pt;
+    transition: all 0.2s ease;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+}
+
+.pagination-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-info {
+    margin: 0 10px;
+    font-size: 9pt;
+    color: #666;
+}
+
+/* A4 Landscape Page Settings */
+.a4-landscape {
+    width: 100%;
+    max-width: 297mm; /* A4 width in landscape */
+    min-height: 210mm; /* A4 height in landscape */
+    margin: 0 auto;
+    page-break-after: always;
+    position: relative;
+}
+
+/* Pagination Controls */
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 10px;
+    border-top: 1px solid #eee;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #666;
+}
+
+.pagination-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.pagination-button {
+    padding: 8px 16px;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+}
+
+.pagination-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Hide pagination controls when printing */
+@media print {
+    .pagination-controls {
+        display: none;
+    }
+    
+    /* Set page size for printing */
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+    
+    .a4-landscape {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        page-break-after: always;
+        margin: 0;
+        padding: 0;
+    }
+    
+    /* Ensure each tourstrecke fits nicely */
+    .fahrbefehl-stop-card {
+        page-break-inside: avoid;
+        border-color: #ccc;
+        box-shadow: none;
+        margin-bottom: 3px;
+        padding: 3px;
+    }
+    
+    /* Ensure the tour overview stays on the first page */
+    .tour-overview {
+        page-break-after: always;
+    }
+    
+    body {
+        font-size: 9pt;
+    }
+    
+    .fahrbefehl-report {
+        width: 100%;
+        margin: 0;
+        padding: 5px;
+        box-shadow: none;
+    }
+    
+    .tour-route {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        padding: 5px;
+        margin-bottom: 10px;
+    }
+    
+    .stop-card-grid {
+        gap: 3px;
+    }
+    
+    .tourstrecke-data-grid {
+        gap: 2px;
+    }
+    
+    .stop-header {
+        margin-bottom: 2px;
+    }
+    
+    .stop-number {
+        width: 15px;
+        height: 15px;
+        font-size: 7pt;
+    }
+    
+    .stop-address {
+        font-size: 7pt;
+        margin-bottom: 2px;
+    }
+    
+    .section-container {
+        border-color: #ddd;
+        padding: 2px;
+    }
+    
+    .section-header {
+        font-size: 6.5pt;
+        margin-bottom: 1px;
+    }
+    
+    .section-data-grid {
+        gap: 1px;
+    }
+    
+    .basic-data-grid {
+        gap: 1px;
+        margin-bottom: 2px;
+    }
+    
+    .laden-liefern-container {
+        gap: 3px;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stop-card-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stop-info-column {
+        border-right: none;
+        border-bottom: 1px dashed #ddd;
+        padding-right: 0;
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+    }
+    
+    .tourstrecke-data-column {
+        padding-left: 0;
+    }
+    
+    .tourstrecke-data-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .activity-details {
+        grid-template-columns: 1fr;
+    }
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.tourstrecke-items {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.tourstrecke-item-1 {
+    width: 40mm;
+}
+
+.tourstrecke-item-2 {
+    width: 120mm;
+}
+
+.km-label {
+    font-size: 7pt;
+    font-weight: 500;
+    color: #444;
+    margin-right: 2px;
+}
+
+.km-value {
+    font-size: 7pt;
+    font-weight: bold;
+    color: #444;
+    margin-right: 2px;
+}
+
+.kommentar-label {
+    font-size: 7pt;
+    font-weight: 500;
+    color: rgb(51, 65, 192);
+    margin-right: 2px;
+}
+
+.kommentar-value {
+    font-size: 7pt;
+    font-weight: 500;
+    color: #444;
+    margin-right: 2px;
+}
+
+

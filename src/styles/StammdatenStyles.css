@@ -1,0 +1,236 @@
+/* Stammdaten Refined Stylesheet */
+
+/* Enhanced Color Palette */
+:root {
+    /* Sophisticated Green Palette */
+    --forest-green: #2C5F2D;     /* Deep, rich forest green */
+    --sage-green: #618264;       /* Muted, sophisticated sage */
+    --moss-green: #79B4B7;       /* Soft, calming moss green */
+    --light-sage: #B0D2E5;       /* Soft, airy light green */
+    
+    /* Neutral Tones */
+    --cream: #F5F5F5;            /* Soft, warm cream */
+    --warm-gray: #9E9E9E;        /* Sophisticated warm gray */
+    --deep-gray: #424242;        /* Deep, rich gray */
+    
+    /* Accent Colors */
+    --accent-red: #C55D5D;       /* Soft, muted red */
+    --accent-blue: #4A7C59;      /* Subdued blue-green */
+}
+
+/* Global Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Stammdaten Container */
+.stammdaten-container {
+    background-color: var(--cream);
+    border-radius: 12px;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.05), 
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    border: 1px solid rgba(97, 130, 100, 0.1);
+}
+
+/* Header Styles */
+.stammdaten-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--sage-green);
+}
+
+.stammdaten-header h2 {
+    color: var(--forest-green);
+    margin: 0;
+    font-size: 1.6em;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* Universal Add Button */
+.add-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--sage-green);
+    color: var(--cream);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.1), 
+        0 1px 2px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background-color: var(--forest-green);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.15), 
+        0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Universal Table Styles */
+.stammdaten-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.05), 
+        0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(97, 130, 100, 0.1);
+}
+
+.stammdaten-table thead {
+    background-color: var(--moss-green);
+    color: var(--cream);
+}
+
+.stammdaten-table th, 
+.stammdaten-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(97, 130, 100, 0.1);
+    color: var(--deep-gray);
+}
+
+.stammdaten-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9em;
+}
+
+.stammdaten-table tr:nth-child(even) {
+    background-color: var(--light-sage);
+}
+
+.stammdaten-table tr:nth-child(odd) {
+    background-color: white;
+}
+
+.stammdaten-table tr:hover {
+    background-color: rgba(97, 130, 100, 0.05);
+}
+
+/* Row Status Styles */
+.stammdaten-table .active-row {
+    background-color: rgba(44, 95, 45, 0.05);
+}
+
+.stammdaten-table .inactive-row {
+    background-color: rgba(197, 93, 93, 0.05);
+    color: var(--warm-gray);
+    font-style: italic;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.edit-button, 
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.1), 
+        0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.edit-button {
+    background-color: var(--accent-blue);
+    color: var(--cream);
+}
+
+.edit-button:hover {
+    background-color: var(--forest-green);
+}
+
+.delete-button {
+    background-color: var(--accent-red);
+    color: var(--cream);
+}
+
+.delete-button:hover {
+    background-color: #A52A2A;
+}
+
+/* Error and Loading Styles */
+.error-message {
+    background-color: rgba(197, 93, 93, 0.1);
+    color: var(--accent-red);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(197, 93, 93, 0.2);
+}
+
+.loading-message {
+    text-align: center;
+    color: var(--warm-gray);
+    font-style: italic;
+    padding: 25px;
+    background-color: rgba(97, 130, 100, 0.05);
+    border-radius: 8px;
+}
+
+/* Modal Styles */
+.stammdaten-modal {
+    background-color: var(--cream);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.1), 
+        0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .stammdaten-container {
+        padding: 15px;
+    }
+
+    .stammdaten-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .stammdaten-table {
+        font-size: 0.9em;
+    }
+    
+    .stammdaten-table th, 
+    .stammdaten-table td {
+        padding: 10px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

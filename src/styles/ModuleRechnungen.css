@@ -1,0 +1,247 @@
+:root {
+    /* Primary colors */
+    --color-primary: #0d6efd;
+    --color-primary-hover: #0b5ed7;
+    
+    /* Status colors for invoices */
+    --color-status-open-bg: #e3f2fd;
+    --color-status-open-text: #0d47a1;
+    --color-status-sent-bg: #e8f5e9;
+    --color-status-sent-text: #1b5e20;
+    --color-status-paid-bg: #f5f5f5;
+    --color-status-paid-text: #424242;
+    --color-status-overdue-bg: #ffebee;
+    --color-status-overdue-text: #b71c1c;
+    --color-status-cancelled-bg: #fff3e0;
+    --color-status-cancelled-text: #e65100;
+    
+    /* Neutral colors */
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+    --color-white: #ffffff;
+    --color-border: #dee2e6;
+    
+    /* Text colors */
+    --color-text-primary: #212529;
+    --color-text-secondary: #6c757d;
+    
+    /* Danger/Warning colors */
+    --color-danger: #dc3545;
+    --color-danger-hover: #bb2d3b;
+    --color-warning: #ffc107;
+}
+
+.rechnungen-container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 40px);
+    width: calc(100vw - 236px);
+    margin: 0 auto;
+    padding: 1rem;
+    gap: 20px;
+    background-color: var(--color-light);
+    color: var(--color-text-primary);
+}
+
+.rechnungen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid var(--color-border);
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.search-section {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex: 1;
+    max-width: 600px;
+    margin-right: 1rem;
+}
+
+.search-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.button-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.button-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.rechnung-list {
+    background: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.rechnung-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rechnung-list th, .rechnung-list td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.rechnung-list th {
+    background-color: var(--color-light);
+    font-weight: 600;
+}
+
+.status-cell {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.status-offen { 
+    background-color: var(--color-status-open-bg); 
+    color: var(--color-status-open-text); 
+}
+
+.status-versandt { 
+    background-color: var(--color-status-sent-bg); 
+    color: var(--color-status-sent-text); 
+}
+
+.status-bezahlt { 
+    background-color: var(--color-status-paid-bg); 
+    color: var(--color-status-paid-text); 
+}
+
+.status-überfällig { 
+    background-color: var(--color-status-overdue-bg); 
+    color: var(--color-status-overdue-text); 
+}
+
+.status-storniert { 
+    background-color: var(--color-status-cancelled-bg); 
+    color: var(--color-status-cancelled-text); 
+}
+
+.new-rechnung-form {
+    background: var(--color-white);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.form-section {
+    margin-bottom: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.section-header {
+    background-color: var(--color-light);
+    padding: 12px 16px;
+    font-weight: 600;
+}
+
+.section-content {
+    padding: 16px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.new-position-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.new-position-form input {
+    flex: 1;
+}
+
+.rechnungsposition-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.error-message {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+    padding: 12px 16px;
+    border-radius: 4px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

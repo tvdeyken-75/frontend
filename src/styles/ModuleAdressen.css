@@ -1,0 +1,241 @@
+/* Address Module Table Styles */
+:root {
+    --dark-green: #2F4F4F;      /* Dark Slate Gray */
+    --light-green: #8FBC8F;     /* Dark Sea Green */
+    --beige: #F5F5DC;           /* Beige */
+    --soft-beige: #F0FFF0;      /* Soft Mint Cream */
+    --accent-red: #CD5C5C;      /* Indian Red for warnings/cancels */
+}
+
+.adressen-container {
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    height: calc(100vh - 40px);
+    overflow: hidden;
+    border: 1px solid var(--light-green);
+}
+
+.adressen-header {
+    margin: -20px -20px 20px -20px;
+    padding: 15px;
+    font-size: 1.1em;
+    color: var(--beige);
+    background-color: var(--dark-green);
+    text-align: center;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+    position: relative;
+}
+
+.search-input {
+    flex: 1;
+    padding: 8px;
+    padding-right: 40px;
+    border-radius: 4px;
+    border: 1px solid var(--light-green);
+    background-color: var(--soft-beige);
+    color: #222;
+    height: 35px;
+}
+
+.search-input::placeholder {
+    color: var(--dark-green);
+    opacity: 0.7;
+}
+
+.add-button {
+    padding: 8px 16px;
+    background-color: var(--light-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    height: 35px;
+    transition: background-color 0.2s ease;
+}
+
+.add-button:hover {
+    background-color: var(--dark-green);
+}
+
+.addresses-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    background-color: white;
+}
+
+.addresses-table thead {
+    background-color: #2F4F4F;
+}
+
+.addresses-table th, 
+.addresses-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: var(--dark-green);
+}
+
+.addresses-table th {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    padding: 15px;
+}
+
+.addresses-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.edit-button, .delete-button {
+    padding: 4px 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.edit-button {
+    background-color: var(--light-green);
+    color: white;
+}
+
+.delete-button {
+    background-color: var(--accent-red);
+    color: white;
+}
+
+.edit-button:hover {
+    background-color: var(--dark-green);
+}
+
+.delete-button:hover {
+    background-color: #a52a2a;
+}
+
+/* Coordinate button styles */
+.input-with-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.small-icon-button {
+    background: none;
+    border: none;
+    color: #1890ff;
+    cursor: pointer;
+    padding: 0 8px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.small-icon-button:hover {
+    color: #40a9ff;
+    background-color: rgba(24, 144, 255, 0.1);
+    border-radius: 4px;
+}
+
+.small-icon-button:disabled {
+    color: #d9d9d9;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #1890ff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.success-text {
+    color: #52c41a;
+    font-size: 0.8em;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Label with button styles */
+.label-with-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label-button {
+    background: none;
+    border: none;
+    color: #1890ff;
+    cursor: pointer;
+    padding: 0 8px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-size: 0.9em;
+}
+
+.label-button:hover {
+    color: #40a9ff;
+    background-color: rgba(24, 144, 255, 0.1);
+}
+
+.label-button:disabled {
+    color: #d9d9d9;
+    cursor: not-allowed;
+    background-color: transparent;
+}
+
+.label-button .spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #1890ff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .addresses-table {
+        font-size: 0.9em;
+    }
+    
+    .addresses-table th, 
+    .addresses-table td {
+        padding: 8px 10px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 2px;
+    }
+}

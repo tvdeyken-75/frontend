@@ -1,0 +1,254 @@
+/* ModuleMitarbeiter.css */
+/* Styles for the Mitarbeiter (Employee) module */
+
+:root {
+    --dark-green: #2F4F4F;      /* Dark Slate Gray */
+    --light-green: #8FBC8F;     /* Dark Sea Green */
+    --beige: #F5F5DC;           /* Beige */
+    --soft-beige: #F0FFF0;      /* Soft Mint Cream */
+    --accent-red: #CD5C5C;      /* Indian Red for warnings/cancels */
+}
+
+.mitarbeiter-container {
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    height: calc(100vh - 40px);
+    overflow: hidden;
+    border: 1px solid var(--light-green);
+}
+
+.mitarbeiter-header {
+    margin: -20px -20px 20px -20px;
+    padding: 15px;
+    font-size: 1.1em;
+    color: var(--beige);
+    background-color: var(--dark-green);
+    text-align: center;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px;
+    position: relative;
+}
+
+.search-input {
+    flex: 1;
+    padding: 8px;
+    padding-right: 40px;
+    border-radius: 4px;
+    border: 1px solid var(--light-green);
+    background-color: var(--soft-beige);
+    color: #222;
+    height: 35px;
+}
+
+.search-input::placeholder {
+    color: var(--dark-green);
+    opacity: 0.7;
+}
+
+.search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dark-green);
+    opacity: 0.7;
+}
+
+.add-button {
+    background-color: var(--dark-green);
+    color: var(--beige);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.settings-button {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    cursor: pointer;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mitarbeiter-table-container {
+    overflow-y: auto;
+    height: calc(100% - 80px);
+    border-radius: 4px;
+    border: 1px solid var(--light-green);
+    background-color: white;
+}
+
+.mitarbeiter-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mitarbeiter-table th {
+    background-color: var(--light-green);
+    color: var(--dark-green);
+    padding: 10px;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.mitarbeiter-table tr {
+    border-bottom: 1px solid #eee;
+}
+
+.mitarbeiter-table tr:hover {
+    background-color: var(--soft-beige);
+}
+
+.mitarbeiter-table td {
+    padding: 10px;
+    color: #333;
+}
+
+.action-cell {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+}
+
+.edit-button, .delete-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.edit-button {
+    color: var(--dark-green);
+}
+
+.edit-button:hover {
+    background-color: var(--light-green);
+    color: white;
+}
+
+.delete-button {
+    color: var(--accent-red);
+}
+
+.delete-button:hover {
+    background-color: var(--accent-red);
+    color: white;
+}
+
+/* Modal styles */
+.settings-modal {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    max-width: 90vw;
+}
+
+.settings-modal h2 {
+    margin-top: 0;
+    color: var(--dark-green);
+}
+
+.settings-modal label {
+    display: block;
+    margin: 10px 0 5px;
+    color: var(--dark-green);
+}
+
+.settings-modal .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.settings-modal .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.settings-modal input[type="checkbox"] {
+    margin: 0;
+}
+
+.settings-modal .button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.settings-modal button {
+    padding: 8px 15px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.settings-modal .save-button {
+    background-color: var(--dark-green);
+    color: white;
+}
+
+.settings-modal .cancel-button {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Loading and error states */
+.loading, .error {
+    text-align: center;
+    padding: 20px;
+    color: var(--dark-green);
+}
+
+.error {
+    color: var(--accent-red);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .mitarbeiter-container {
+        padding: 10px;
+        height: calc(100vh - 20px);
+    }
+    
+    .mitarbeiter-header {
+        margin: -10px -10px 10px -10px;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .add-button, .settings-button {
+        width: 100%;
+        margin-top: 10px;
+    }
+}

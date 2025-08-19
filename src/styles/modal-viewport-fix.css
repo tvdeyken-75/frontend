@@ -1,0 +1,91 @@
+/* Modal Viewport Fix CSS */
+
+/* Verbeterde modal overlay voor betere viewport aanpassing */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Verbeterde modal content met max-height en scrollbar */
+.modal-content,
+.module-modal-content {
+  max-height: 90vh !important; /* Beperkt de hoogte tot 90% van de viewport */
+  max-width: 90vw;
+  width: auto;
+  overflow-y: auto !important; /* Voegt een scrollbar toe wanneer nodig */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: #fff;
+}
+
+/* Scrollbar styling voor betere zichtbaarheid */
+.modal-content::-webkit-scrollbar,
+.module-modal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.modal-content::-webkit-scrollbar-track,
+.module-modal-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+.modal-content::-webkit-scrollbar-thumb,
+.module-modal-content::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover,
+.module-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Zorg ervoor dat de modal header en footer vast blijven staan */
+.modal-header,
+.module-modal-header {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 10;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.modal-footer,
+.module-modal-footer {
+  position: sticky;
+  bottom: 0;
+  background-color: #fff;
+  z-index: 10;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+/* Zorg voor voldoende ruimte tussen de header/footer en de content */
+.module-form-section:first-of-type {
+  margin-top: 10px;
+}
+
+.module-form-section:last-of-type {
+  margin-bottom: 10px;
+}
+
+/* Responsive aanpassingen */
+@media (max-width: 768px) {
+  .modal-content,
+  .module-modal-content {
+    max-width: 95vw;
+    max-height: 95vh !important;
+  }
+}

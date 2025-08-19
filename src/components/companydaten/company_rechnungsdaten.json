@@ -1,0 +1,24 @@
+{
+    "companyname": "Elias Otto Spedition",
+    "companyceo": "Elias Otto",
+    "companystrasse": "Olvengraben 25",
+    "companyplz": "47608",
+    "companyort": "Geldern",
+    "companyland": "Deutschland",
+    "companyemail": "info@ottospedition.de",
+    "companyphone": "+49(0)2831 9779947",
+    "companywebsite": "https://www.ottospedition.de",
+    "companysteuerid": "DE318324058",
+    "companysteuernr": "113/5126/2318",
+    "companyfinanzdaten": {
+        "bankname": "Volkbank an der Niers",
+        "bankiban": "DE 41 320 613 840 111 010 021",
+        "bankbic": "GENODED1GDL"
+    },
+    "rechnungdaten": {
+        "title": "Sehr geehrte Damen und Herren,",
+        "thx": "anbei erhalten Sie unsere Rechnung für die erbrachten Leistungen.",
+        "text1": "Lieferung nach allgemeinen deutschen Spediteursbedingungen(ADSp).",
+        "text2": "Mit freundlichen Grüßen"
+    }
+}
